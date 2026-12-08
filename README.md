@@ -2,7 +2,9 @@
 
 Set up plugins on your Akai MPC in two minutes. One download, no computer tricks.
 
-**[⬇ Download the Starter Kit](https://github.com/mpcplugins/mpc-starter-kit/releases/latest/download/Setup-MPC-Starter.zip)**
+[![Download the MPC Starter Kit](docs/download-button.png)](https://github.com/mpcplugins/mpc-starter-kit/releases/latest/download/Setup-MPC-Starter.zip)
+
+**Version 1.0** · works on every MPC and Force (Gen1 and Gen2) · step-by-step install below.
 
 ▶ **Watch how:** https://www.youtube.com/watch?v=p2ImGOqcJsM
 

@@ -1,0 +1,26 @@
+# Publishes a Starter Kit release when a tag "v<version>" is pushed (e.g. v1.0).
+# The zip and NOTES.md are committed under release/<version>/. The asset is always named
+# Setup-MPC-Starter.zip so .../releases/latest/download/Setup-MPC-Starter.zip is the newest kit.
+# Uses only GitHub's built-in per-run pass (GITHUB_TOKEN).
+name: Release Starter Kit
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VER="${GITHUB_REF_NAME#v}"
+          DIR="release/$VER"
+          test -f "$DIR/NOTES.md" && test -f "$DIR/Setup-MPC-Starter.zip"
+          ( cd "$DIR" && sha256sum Setup-MPC-Starter.zip > SHA256SUMS.txt )
+          gh release create "$GITHUB_REF_NAME" "$DIR/Setup-MPC-Starter.zip" "$DIR/SHA256SUMS.txt" \
+            --title "$(head -n 1 "$DIR/NOTES.md")" --notes-file <(tail -n +3 "$DIR/NOTES.md") --latest

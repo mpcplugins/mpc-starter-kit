@@ -26,6 +26,7 @@ Set up plugins on your Akai MPC in two minutes. One download, no computer tricks
 Already have a `VST2 Plugins` folder on that drive? Just merge: copy the plugin folder into it.
 
 ## Also
+- **Plugin Crate**, the iPhone app (first of its kind): browse, install, update and remove plugins from your iPhone. Watch: https://www.youtube.com/watch?v=Entpl6SU1pA
 - Every free MPC plugin, auto-updated: https://mpcplugins.github.io
 - More: https://thediskking.com
 
